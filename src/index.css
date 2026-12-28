@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-obsidian: #0E0D0B;
+  --color-charcoal: #171512;
+  --color-ink: #24211D;
+  --color-ivory: #FCFBF8;
+  --color-beige: #F4EEE3;
+  --color-sand: #E9E0D0;
+  --color-stone: #D9CEBC;
+  --color-gold: #C6A45C;
+  --color-gold-light: #DFC488;
+  --color-gold-deep: #967532;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-beige);
+    color: var(--color-obsidian);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-serif-display {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Luxury gold hairline divider */
+.gold-rule {
+  background: linear-gradient(
+    90deg,
+    rgba(198, 164, 92, 0) 0%,
+    rgba(198, 164, 92, 0.85) 50%,
+    rgba(198, 164, 92, 0) 100%
+  );
+}
+
+.gold-text-gradient {
+  background: linear-gradient(120deg, #E8D2A1 0%, #C6A45C 48%, #9C7B37 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-btn-gradient {
+  background: linear-gradient(135deg, #D5B874 0%, #B89347 100%);
+}
+
+.gold-btn-gradient:hover {
+  background: linear-gradient(135deg, #DFC589 0%, #C49F52 100%);
+}
+
+/* Subtle architectural noise feel via delicate gradient */
+.atelier-surface {
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(198, 164, 92, 0.08), transparent 40%),
+    radial-gradient(circle at 88% 82%, rgba(14, 13, 11, 0.04), transparent 42%);
+}
+
+/* Marquee animation */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Slow Ken Burns hero scale */
+@keyframes slowZoom {
+  0% {
+    transform: scale(1.0);
+  }
+  100% {
+    transform: scale(1.07);
+  }
+}
+
+.animate-slow-zoom {
+  animation: slowZoom 22s ease-out forwards;
+}
+
+/* Highlight pulse when service pre-selects in booking form */
+@keyframes goldPulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(198, 164, 92, 0.65);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(198, 164, 92, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(198, 164, 92, 0);
+  }
+}
+
+.animate-gold-pulse {
+  animation: goldPulseRing 1.2s ease-out 2;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F4EEE3;
+}
+::-webkit-scrollbar-thumb {
+  background: #BFA46E;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #967532;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-slow-zoom,
+  .animate-gold-pulse {
+    animation: none !important;
+  }
+}
